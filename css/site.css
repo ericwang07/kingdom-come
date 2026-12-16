@@ -342,6 +342,29 @@ a { color: var(--ink); text-underline-offset: .18em; }
 }
 
 /* Dynamic viewport units so mobile browser chrome doesn't crop the hero. */
+/* Announcement strip above the hero. The frame takes over the hero's
+   fill-the-viewport height so the notice is carved out of it rather than
+   pushing the hero's bottom panel below the fold, whatever the notice wraps to. */
+.hero-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--header-h));
+}
+.hero-frame > .hero { flex: 1; min-height: 0; }
+@supports (height: 100dvh) {
+  .hero-frame { min-height: calc(100dvh - var(--header-h)); }
+}
+
+.notice {
+  background: var(--accent);
+  color: var(--ink);
+  font-size: var(--step-small);
+  line-height: 1.5;
+  text-align: center;
+  padding-block: .6rem;
+}
+.notice strong { font-weight: 600; }
+
 @supports (height: 100dvh) {
   .hero { min-height: calc(100dvh - var(--header-h)); }
 }
